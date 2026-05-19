@@ -1,0 +1,14 @@
+[workspace]
+members = ["integration"]
+
+
+
+
+[package]
+name = "astro-plotter"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+integration = { path = "./integration"}
+uom = "0.38.0"

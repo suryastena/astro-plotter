@@ -1,11 +1,9 @@
 use super::super::{G, GravitationalConstant};
 
-
 #[allow(non_snake_case)]
 #[derive(Debug, PartialEq)]
 pub struct PhysicsConfig {
-    
-    G: GravitationalConstant
+    G: GravitationalConstant,
 }
 
 pub trait PhysicsConfigTrait {

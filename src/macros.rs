@@ -1,6 +1,5 @@
 use super::*;
 
-
 // creates a vector of lengths - CAUTION: ALWAYS USES METRES
 #[macro_export]
 macro_rules! lengths {
@@ -24,7 +23,6 @@ macro_rules! length {
     };
 }
 
-
 // CAUTION: INTERPRETS AS ms^-1
 #[macro_export]
 macro_rules! velocities {
@@ -39,7 +37,6 @@ macro_rules! velocities {
     };
 }
 
-
 // CAUTION: INTERPRETS AS ms^-1
 #[macro_export]
 macro_rules! velocity {
@@ -47,7 +44,6 @@ macro_rules! velocity {
         uom::si::f64::Velocity::new::<uom::si::velocity::meter_per_second>($x)
     };
 }
-
 
 // CAUTION: INTERPRETS AS ms^-2
 #[macro_export]
@@ -63,8 +59,6 @@ macro_rules! accelerations {
     };
 }
 
-
-
 // CAUTION: INTERPRETS AS kg
 #[macro_export]
 macro_rules! masses {
@@ -78,7 +72,6 @@ macro_rules! masses {
         }
     };
 }
-
 
 // CAUTION: INTERPRETS AS kg
 #[macro_export]

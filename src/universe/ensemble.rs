@@ -1,6 +1,6 @@
+use super::{body::*, *};
 use crate::universe::physics_config::PhysicsConfig;
 use integration::integrator::{Integrator, IntegratorTrait};
-use super::{*, body::*};
 
 // ensemble - this contains three main parts: SOA style arrays for object masses and component coordinates. Then it should contain a physics configuration. and finally an integrator
 #[derive(Debug, PartialEq)]
@@ -13,7 +13,6 @@ pub struct Ensemble {
 
     pub physics_config: PhysicsConfig,
     // TODO - convert this all to use https://github.com/tim-harding/soa-rs ?
-    
     pub x_coords: Vec<Length>,
     pub y_coords: Vec<Length>,
     pub z_coords: Vec<Length>,
@@ -27,7 +26,6 @@ pub struct Ensemble {
     pub z_accelerations: Vec<Acceleration>,
 
     pub masses: Vec<Mass>,
-
 }
 
 pub trait EnsembleTrait {
@@ -45,9 +43,6 @@ impl EnsembleTrait for Ensemble {
 
 //     }
 // }
-
-
-
 
 // todo! - could add some of deref impl so that when you try to get an index you get something - i.e. some way to get a body back out again?
 // add 'current coords' field to body and have the deref impl update them when called?

@@ -1,8 +1,5 @@
 use super::*;
 
-
-
-
 // Overall should be implementing SoA approach rather than AoS, however we may still wish to keep hold of a particular body reference
 // This index defines the index in arrays like x_coords and y_coords and x_velocities etc that uniquely correspond to this body
 #[derive(Debug, PartialEq, Clone)]

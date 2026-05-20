@@ -1,12 +1,6 @@
-
-
-
-
-
-
 use uom::ConstZero;
 
-use super::{*, body::*, physics_config::*, integration::integrator::Integrator, Ensemble};
+use super::{Ensemble, body::*, integrator::Integrator, physics_config::*, *};
 
 // each ensemble builder instance creates only 1 ensemble
 #[derive(Default, Debug)]
@@ -16,14 +10,10 @@ pub struct EnsembleBuilder {
     integrator: Integrator,
 }
 
-
-
 impl EnsembleBuilder {
     pub fn new() -> Self {
         EnsembleBuilder::default()
     }
-
-
 
     pub fn add_integrator(mut self, integ: Integrator) -> Self {
         self.integrator = integ;
@@ -31,7 +21,7 @@ impl EnsembleBuilder {
     }
 
     pub fn add_bodies(mut self, bodies: Vec<Body>) -> Self {
-        self.bodies.extend( bodies);
+        self.bodies.extend(bodies);
         self
     }
 
@@ -45,30 +35,25 @@ impl EnsembleBuilder {
         self
     }
 
-
     fn check_for_duplicate_body_ids(&self) -> Result<(), String> {
-        let mut uniques = self.bodies
-        .iter()
-        .map(
-            |body|
-            body.id
-        )
-        .collect::<Vec<usize>>();
-        
+        let mut uniques = self
+            .bodies
+            .iter()
+            .map(|body| body.id)
+            .collect::<Vec<usize>>();
+
         uniques.sort();
         uniques.dedup();
 
         match uniques.len() as isize - self.bodies.len() as isize {
             0 => Ok(()),
-            _ => Err("Failed to build ensemble - duplicate IDs found".to_string())
+            _ => Err("Failed to build ensemble - duplicate IDs found".to_string()),
         }
     }
-
 
     pub fn build(self) -> Result<Ensemble, String> {
         // todo! add something to check no duplicate ids!!
         let size = self.bodies.len();
-
 
         let mut x_coords = vec![];
         let mut y_coords = vec![];
@@ -85,9 +70,7 @@ impl EnsembleBuilder {
 
         let mut masses = vec![];
 
-        self.bodies
-        .iter()
-        .for_each(|body| {
+        self.bodies.iter().for_each(|body| {
             x_coords.push(body.initial_position_xyz[0]);
             y_coords.push(body.initial_position_xyz[1]);
             z_coords.push(body.initial_position_xyz[2]);
@@ -102,37 +85,29 @@ impl EnsembleBuilder {
             z_accelerations.push(Acceleration::ZERO);
 
             masses.push(body.mass)
-
         });
-
-
-
-        
 
         match self.check_for_duplicate_body_ids() {
             Err(e) => Err(e),
-            Ok(()) => {
-                Ok(Ensemble {
-                    size,
-                    bodies: self.bodies,
-                    integrator: self.integrator,
-                    physics_config: self.physics_config,
-                    x_coords,
-                    y_coords,
-                    z_coords,
-                    x_velocities,
-                    y_velocities,
-                    z_velocities,
-                    x_accelerations,
-                    y_accelerations,
-                    z_accelerations,
-                    masses 
-                })
-            }
+            Ok(()) => Ok(Ensemble {
+                size,
+                bodies: self.bodies,
+                integrator: self.integrator,
+                physics_config: self.physics_config,
+                x_coords,
+                y_coords,
+                z_coords,
+                x_velocities,
+                y_velocities,
+                z_velocities,
+                x_accelerations,
+                y_accelerations,
+                z_accelerations,
+                masses,
+            }),
         }
     }
 }
-
 
 #[cfg(test)]
 mod tests {
@@ -142,13 +117,12 @@ mod tests {
 
     #[test]
     fn test_ensemble_builder() {
-        
         let sun = Body {
             name: String::from("Sun"),
             id: 0,
             flags: vec![0, 1],
-            initial_position_xyz: lengths!(0.0, 0.0, 0.0).try_into().unwrap(),//[Length::new(0.0), Length::new(0.0), Length::new(0.0)],
-            initial_velocity_xyz: velocities!(0.0, 0.0, 0.0).try_into().unwrap(),//[Velocity::new(0.0), Velocity::new(0.0), Velocity::new(0.0)],
+            initial_position_xyz: lengths!(0.0, 0.0, 0.0).try_into().unwrap(), //[Length::new(0.0), Length::new(0.0), Length::new(0.0)],
+            initial_velocity_xyz: velocities!(0.0, 0.0, 0.0).try_into().unwrap(), //[Velocity::new(0.0), Velocity::new(0.0), Velocity::new(0.0)],
             mass: mass!(1.989e30),
         };
 
@@ -158,7 +132,7 @@ mod tests {
             flags: vec![2, 3, 5],
             initial_position_xyz: lengths!(1.496e11, 0.0, 0.0).try_into().unwrap(),
             initial_velocity_xyz: velocities!(0.0, 29780.0, 0.0).try_into().unwrap(),
-            mass: mass!(5.972e24), 
+            mass: mass!(5.972e24),
         };
 
         let moon = Body {
@@ -182,9 +156,10 @@ mod tests {
         let bodies = vec![sun, earth, moon, probe];
 
         let ensemble = EnsembleBuilder::new()
-        .add_bodies(bodies.clone())
-        .add_integrator(Integrator::default()) //todo add proper tests for this
-        .build().unwrap();
+            .add_bodies(bodies.clone())
+            .add_integrator(Integrator::default()) //todo add proper tests for this
+            .build()
+            .unwrap();
         // intentionally not set a phyics config - should be the default one
 
         let correct_ensemble = Ensemble {
@@ -213,8 +188,8 @@ mod tests {
             name: String::from("Sun"),
             id: 0,
             flags: vec![0, 1],
-            initial_position_xyz: lengths!(0.0, 0.0, 0.0).try_into().unwrap(),//[Length::new(0.0), Length::new(0.0), Length::new(0.0)],
-            initial_velocity_xyz: velocities!(0.0, 0.0, 0.0).try_into().unwrap(),//[Velocity::new(0.0), Velocity::new(0.0), Velocity::new(0.0)],
+            initial_position_xyz: lengths!(0.0, 0.0, 0.0).try_into().unwrap(), //[Length::new(0.0), Length::new(0.0), Length::new(0.0)],
+            initial_velocity_xyz: velocities!(0.0, 0.0, 0.0).try_into().unwrap(), //[Velocity::new(0.0), Velocity::new(0.0), Velocity::new(0.0)],
             mass: mass!(1.989e30),
         };
 
@@ -224,7 +199,7 @@ mod tests {
             flags: vec![2, 3, 5],
             initial_position_xyz: lengths!(1.496e11, 0.0, 0.0).try_into().unwrap(),
             initial_velocity_xyz: velocities!(0.0, 29780.0, 0.0).try_into().unwrap(),
-            mass: mass!(5.972e24), 
+            mass: mass!(5.972e24),
         };
 
         let moon = Body {
@@ -239,10 +214,13 @@ mod tests {
         let bodies = vec![sun, earth, moon];
 
         let ensemble = EnsembleBuilder::new()
-        .add_bodies(bodies.clone())
-        .add_integrator(Integrator::default()) //todo add proper tests for this
-        .build();
+            .add_bodies(bodies.clone())
+            .add_integrator(Integrator::default()) //todo add proper tests for this
+            .build();
 
-        assert_eq!(ensemble, Err("Failed to build ensemble - duplicate IDs found".to_string()))
+        assert_eq!(
+            ensemble,
+            Err("Failed to build ensemble - duplicate IDs found".to_string())
+        )
     }
 }

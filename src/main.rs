@@ -12,14 +12,16 @@
 use integration;
 mod universe;
 use universe::{*, simulation::*};
-
+use uom::si::{time::second, length, velocity, f64::{*, Time}};
+mod constants;
+use constants::{G, GravitationalConstant};
 
 
 
 
 fn main() {
     let u1: Universe = Universe::default();
-    let sim1 = Simulation::new(0f64, 1000f64, 0.00001);
+    let sim1 = Simulation::new(Time::new::<second>(0.0), Time::new::<second>(100.0), Time::new::<second>(0.01));
     let u2 = Universe::new(vec![], sim1);
     u2.run_simulation();
 }

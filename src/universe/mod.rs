@@ -41,7 +41,7 @@ impl UniverseTrait for Universe {
         while global_time < self.simulation.end_t {
             self.ensembles.iter().for_each(|ensemble| ensemble.step(&self.simulation.global_timestep));
             global_time += self.simulation.global_timestep;
-            println!("{global_time}")
+            println!("{:#?}", global_time)
         }
         
     }

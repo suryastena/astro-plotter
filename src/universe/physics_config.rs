@@ -1,11 +1,11 @@
-
+use super::super::{G, GravitationalConstant};
 
 
 #[allow(non_snake_case)]
 #[derive(Debug)]
 pub struct PhysicsConfig {
     
-    G: f64
+    G: GravitationalConstant
 }
 
 pub trait PhysicsConfigTrait {
@@ -15,6 +15,6 @@ pub trait PhysicsConfigTrait {
 
 impl Default for PhysicsConfig {
     fn default() -> Self {
-        PhysicsConfig { G: 6.67430e-11 }
+        PhysicsConfig { G }
     }
 }

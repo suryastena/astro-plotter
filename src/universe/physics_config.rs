@@ -2,7 +2,7 @@ use super::super::{G, GravitationalConstant};
 
 
 #[allow(non_snake_case)]
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub struct PhysicsConfig {
     
     G: GravitationalConstant

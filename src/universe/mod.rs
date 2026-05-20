@@ -6,7 +6,7 @@ pub mod ensemble;
 use ensemble::*;
 pub mod simulation;
 use simulation::*;
-pub mod universe_builder;
+pub mod ensemble_builder;
 pub mod physics_config;
 pub mod body;
 

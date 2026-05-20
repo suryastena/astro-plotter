@@ -1,7 +1,7 @@
 use crate::integrator::{Integrator, IntegratorTrait};
 use super::*;
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub struct EulerIntegrator{}
 
 impl IntegratorTrait for EulerIntegrator {

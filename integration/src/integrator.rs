@@ -2,7 +2,7 @@ use super::{*, integrators::euler_integrator::*};
 
 
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub enum Integrator {
     Euler(EulerIntegrator),
 }

@@ -15,6 +15,10 @@ use universe::{*, simulation::*};
 use uom::si::{time::second, length, velocity, f64::{*, Time}};
 mod constants;
 use constants::{G, GravitationalConstant};
+mod macros;
+use macros::*;
+
+// todo! put the base numerical type of UOM behind a feature gate so can just toggle like that between f32, f64, & bigint etc
 
 
 

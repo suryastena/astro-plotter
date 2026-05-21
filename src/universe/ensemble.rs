@@ -36,7 +36,8 @@ pub trait EnsembleTrait {
 
 impl EnsembleTrait for Ensemble {
     fn step(&self, global_timestep: &Time) {
-        self.integrator.step(global_timestep) // TODO - the global timestep is a placeholder - should probably be calculated later?
+        self.integrator.step(global_timestep) // TODO - the global timestep is a placeholder - each ensemble should carry around a function to calculate itself
+        // eventually self.integrator.step(self.timestep_function())
     }
 }
 

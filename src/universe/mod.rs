@@ -9,7 +9,7 @@ pub mod body;
 pub mod ensemble_builder;
 pub mod physics_config;
 
-use uom::si::{f64::*, length, time::second, velocity};
+use uom::si::{f64::{*, Force}, length, time::second, velocity};
 
 pub struct Universe {
     ensembles: Vec<Ensemble>, // a universe contains multiple ensembles. Each ensemble contains its own integrator and physics and particles

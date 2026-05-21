@@ -26,6 +26,8 @@ pub struct Ensemble {
     pub z_accelerations: Vec<Acceleration>,
 
     pub masses: Vec<Mass>,
+   // pub timestep_function: fn(&Ensemble) -> Time, //this should be a way of allowing the ensemble to set its own timestep if needed - probably will just return a constant almost all the time 
+    //TODO - make it inline always in integrators!!
 }
 
 pub trait EnsembleTrait {

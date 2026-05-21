@@ -3,12 +3,26 @@ use uom::ConstZero;
 use super::{Ensemble, body::*, integrator::Integrator, physics_config::*, *};
 
 // each ensemble builder instance creates only 1 ensemble
-#[derive(Default, Debug)]
+#[derive(Debug, Default)]
 pub struct EnsembleBuilder {
     physics_config: PhysicsConfig,
     bodies: Vec<Body>,
     integrator: Integrator,
+    //timestep_function: fn(&Ensemble, Time) -> Time,
 }
+
+// impl Default for EnsembleBuilder {
+//     fn default() -> Self {
+//         fn identity_timestep(ens: &Ensemble, global_timestep: Time) -> Time {
+//             global_timestep
+//         }
+
+//         EnsembleBuilder { physics_config: PhysicsConfig::default(), bodies: vec![], integrator: Integrator::default(), timestep_function: identity_timestep(&self, global_timestep) }
+//     }
+// }
+
+
+
 
 impl EnsembleBuilder {
     pub fn new() -> Self {
@@ -34,6 +48,11 @@ impl EnsembleBuilder {
         self.physics_config = physics_config;
         self
     }
+
+    // pub fn add_timestep_function(mut self, timestep_function: fn(&Ensemble) -> Time) -> Self {
+    //     self.timestep_function = timestep_function;
+    //     self
+    // }
 
     fn check_for_duplicate_body_ids(&self) -> Result<(), String> {
         let mut uniques = self

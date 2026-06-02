@@ -80,3 +80,11 @@ macro_rules! mass {
         uom::si::f64::Mass::new::<uom::si::mass::kilogram>($x)
     };
 }
+
+// CAUTION: INTERPRETS AS seconds
+#[macro_export]
+macro_rules! time {
+    ($x:expr) => {
+        uom::si::f64::Time::new::<uom::si::time::second>($x)        
+    };
+}

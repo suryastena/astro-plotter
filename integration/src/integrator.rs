@@ -18,6 +18,7 @@ impl Default for Integrator {
     }
 }
 
+// todo! need to enforce somehow that the integrator makes sure to divide the global timestep by the ensemble timestep and correctly executes that many steps
 impl IntegratorTrait for Integrator {
     fn step(&self, dt: &Time) {
         match self {

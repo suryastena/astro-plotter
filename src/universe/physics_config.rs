@@ -1,7 +1,5 @@
 use uom::si::f64::Length;
 
-use crate::universe::ensemble::Ensemble;
-
 use super::super::{G, GravitationalConstant, Force, Mass};
 
 #[allow(non_snake_case)]

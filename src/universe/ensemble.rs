@@ -26,6 +26,8 @@ pub struct Ensemble {
     pub z_accelerations: Vec<Acceleration>,
 
     pub masses: Vec<Mass>,
+    
+    pub ensemble_timestep: Time, // note that this is an absolute value in time, not a multiplier - as such it must always be <= the global timestep with which the simulation is made
    // pub timestep_function: fn(&Ensemble) -> Time, //this should be a way of allowing the ensemble to set its own timestep if needed - probably will just return a constant almost all the time 
     //TODO - make it inline always in integrators!!
 }

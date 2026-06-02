@@ -8,6 +8,7 @@ pub struct EnsembleBuilder {
     physics_config: PhysicsConfig,
     bodies: Vec<Body>,
     integrator: Integrator,
+    ensemble_timestep: Time
     //timestep_function: fn(&Ensemble, Time) -> Time,
 }
 
@@ -46,6 +47,11 @@ impl EnsembleBuilder {
 
     pub fn add_physics_config(mut self, physics_config: PhysicsConfig) -> Self {
         self.physics_config = physics_config;
+        self
+    }
+
+    pub fn add_ensemble_timestep(mut self, ensemble_timestep: Time) -> Self {
+        self.ensemble_timestep = ensemble_timestep;
         self
     }
 
@@ -88,7 +94,7 @@ impl EnsembleBuilder {
         let mut z_accelerations = vec![];
 
         let mut masses = vec![];
-
+        
         self.bodies.iter().for_each(|body| {
             x_coords.push(body.initial_position_xyz[0]);
             y_coords.push(body.initial_position_xyz[1]);
@@ -123,6 +129,7 @@ impl EnsembleBuilder {
                 y_accelerations,
                 z_accelerations,
                 masses,
+                ensemble_timestep: self.ensemble_timestep,
             }),
         }
     }
@@ -177,6 +184,7 @@ mod tests {
         let ensemble = EnsembleBuilder::new()
             .add_bodies(bodies.clone())
             .add_integrator(Integrator::default()) //todo add proper tests for this
+            .add_ensemble_timestep(time![2.0])
             .build()
             .unwrap();
         // intentionally not set a phyics config - should be the default one
@@ -196,6 +204,7 @@ mod tests {
             y_accelerations: accelerations!(0.0, 0.0, 0.0, 0.0),
             z_accelerations: accelerations!(0.0, 0.0, 0.0, 0.0),
             masses: masses!(1.989e30, 5.972e24, 7.342e22, 1000.0),
+            ensemble_timestep: time!(2.0)
         };
 
         assert_eq!(ensemble, correct_ensemble);

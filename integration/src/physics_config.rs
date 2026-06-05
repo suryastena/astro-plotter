@@ -1,6 +1,6 @@
-use uom::si::f64::Length;
+use uom::si::f64::{Length, Mass, Force};
 
-use super::super::{G, GravitationalConstant, Force, Mass};
+use super::constants::{G, GravitationalConstant};
 
 #[allow(non_snake_case)]
 #[derive(Debug)]

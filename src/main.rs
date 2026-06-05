@@ -8,16 +8,15 @@
 // physics configuration - this should contain a method for getting the distance between objects, all needed constants, and a force law
 // integrator - this should take a timestep and &muts to all the required items and modify them all in place
 
-use integration::{integrator::Integrator, *};
+use integration::{integrator::Integrator, *, physics_config::*, constants};
 mod universe;
-use universe::{body::Body, ensemble_builder::*, physics_config::*, simulation::*, *};
+use universe::{body::Body, ensemble_builder::*, simulation::*, *};
 use uom::si::{
     f64::{Time, *},
     length,
     time::second,
     velocity,
 };
-mod constants;
 use constants::{G, GravitationalConstant};
 mod macros;
 
@@ -57,7 +56,7 @@ fn main() {
         .build()
         .unwrap();
 
-    let u3 = Universe::new(vec![ensemble1], sim1.clone());
+    let mut u3 = Universe::new(vec![ensemble1], sim1.clone());
 
     u3.run_simulation();
 }

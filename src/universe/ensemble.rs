@@ -1,6 +1,7 @@
 use super::{body::*, *};
 use crate::universe::physics_config::PhysicsConfig;
 use integration::integrator::{Integrator, IntegratorTrait};
+use integration::physics_config::*;
 
 // ensemble - this contains three main parts: SOA style arrays for object masses and component coordinates. Then it should contain a physics configuration. and finally an integrator
 #[derive(Debug, PartialEq)]
@@ -27,20 +28,56 @@ pub struct Ensemble {
 
     pub masses: Vec<Mass>,
     
-    pub ensemble_timestep: Time, // note that this is an absolute value in time, not a multiplier - as such it must always be <= the global timestep with which the simulation is made
+    pub ensemble_timestep_multiplier: Time, // note that this is an absolute value in time, not a multiplier - as such it must always be <= the global timestep with which the simulation is made
    // pub timestep_function: fn(&Ensemble) -> Time, //this should be a way of allowing the ensemble to set its own timestep if needed - probably will just return a constant almost all the time 
     //TODO - make it inline always in integrators!!
 }
 
 pub trait EnsembleTrait {
-    fn step(&self, global_timestep: &Time);
+    fn step(&mut self, global_timestep: &Time);
 }
 
 impl EnsembleTrait for Ensemble {
-    fn step(&self, global_timestep: &Time) {
-        self.integrator.step(global_timestep) // TODO - the global timestep is a placeholder - each ensemble should carry around a function to calculate itself
-        // eventually self.integrator.step(self.timestep_function())
+    fn step(&mut self, global_timestep: &Time) {
+        self.integrator.step(
+            &self.physics_config,
+            &mut self.x_coords,
+            &mut self.y_coords,
+            &mut self.z_coords,
+            &mut self.x_velocities,
+            &mut self.y_velocities,
+            &mut self.z_velocities,
+            &mut self.x_accelerations,
+            &mut self.y_accelerations,
+            &mut self.z_accelerations,
+            &self.masses,
+            &self.ensemble_timestep_multiplier,
+            global_timestep) // TODO - the global timestep is a placeholder - each ensemble should carry around a function to calculate itself
+        
     }
+
+
+    // physics_config: &mut PhysicsConfig,
+
+    // x_coords: &mut Vec<Length>,
+    // y_coords: &mut Vec<Length>,
+    // z_coords: &mut Vec<Length>,
+
+    // x_velocities: &mut Vec<Velocity>,
+    // y_velocities: &mut Vec<Velocity>,
+    // z_velocities: &mut Vec<Velocity>,
+
+    // x_accelerations: &mut Vec<Acceleration>,
+    // y_accelerations: &mut Vec<Acceleration>,
+    // z_accelerations: &mut Vec<Acceleration>,
+
+    // masses: &Vec<Mass>,
+
+    // ensemble_timestep_multiplier: &Time,
+    // global_timestep: &Time
+
+
+
 }
 
 // impl Ensemble {

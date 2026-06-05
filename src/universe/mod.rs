@@ -7,7 +7,7 @@ pub mod simulation;
 use simulation::*;
 pub mod body;
 pub mod ensemble_builder;
-pub mod physics_config;
+
 
 use uom::si::{f64::{*, Force}, length, time::second, velocity};
 
@@ -17,7 +17,7 @@ pub struct Universe {
 }
 
 pub trait UniverseTrait {
-    fn run_simulation(&self); //placeholder
+    fn run_simulation(&mut self); //placeholder
 }
 
 impl Universe {
@@ -37,11 +37,11 @@ impl Universe {
 }
 
 impl UniverseTrait for Universe {
-    fn run_simulation(&self) {
+    fn run_simulation(&mut self) {
         let mut global_time: Time = self.simulation.start_t;
         while global_time < self.simulation.end_t {
             self.ensembles
-                .iter()
+                .iter_mut()
                 .for_each(|ensemble| ensemble.step(&self.simulation.global_timestep));
             global_time += self.simulation.global_timestep;
             println!("{:#?}", global_time)

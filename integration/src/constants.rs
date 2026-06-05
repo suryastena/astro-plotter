@@ -1,6 +1,5 @@
 use std::marker::PhantomData;
 
-use super::*;
 use uom::{
     si::{ISQ, Quantity, SI, length::meter, mass::kilogram, time::second},
     typenum::{N1, N2, P3, Z0},

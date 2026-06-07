@@ -38,7 +38,7 @@ impl IntegratorTrait for EulerIntegrator {
                 //println!("idx: {idx}, idy: {idy}");
                 if idx != idy {             
                     let distance = distance(idx, idy, x_coords, y_coords, z_coords);
-                    //println!("dist: {:#?}", distance);
+                    println!("dist: {:#?}", distance);
                     let unit_separation = separation_unit_vector(idx, idy, x_coords, y_coords, z_coords);
                     //println!("unit sep: {:#?}", unit_separation);
                     let force_mag = physics_config.force(&masses[idx], &masses[idy], &distance);

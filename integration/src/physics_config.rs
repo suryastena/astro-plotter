@@ -11,10 +11,15 @@ pub struct PhysicsConfig {
 }
 
 pub trait PhysicsConfigTrait {
-    fn distance(); // should calculate the distance between two objects 
-    fn forcelaw(); //calculates the force between two objects
+    //fn distance(); // should calculate the distance between two objects 
+    fn force(&self, m1: &Mass, m2: &Mass, r: &Length) -> Force; //calculates the force between two objects
 }
-
+impl PhysicsConfigTrait for PhysicsConfig {
+    // to get the force, call the function force implemented for physics configs. The implementation calls the forcelaw function stored as a field of the physics config
+    fn force(&self, m1: &Mass, m2: &Mass, r: &Length) -> Force {
+        (self.forcelaw)(self, m1, m2, r)
+    }
+}
 impl Default for PhysicsConfig {
     fn default() -> Self {
 

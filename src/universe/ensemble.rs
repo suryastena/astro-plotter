@@ -28,7 +28,7 @@ pub struct Ensemble {
 
     pub masses: Vec<Mass>,
     
-    pub ensemble_timestep_multiplier: Time, // note that this is an absolute value in time, not a multiplier - as such it must always be <= the global timestep with which the simulation is made
+    pub ensemble_timestep_multiplier: f64, // note that this is an absolute value in time, not a multiplier - as such it must always be <= the global timestep with which the simulation is made
    // pub timestep_function: fn(&Ensemble) -> Time, //this should be a way of allowing the ensemble to set its own timestep if needed - probably will just return a constant almost all the time 
     //TODO - make it inline always in integrators!!
 }
@@ -52,8 +52,7 @@ impl EnsembleTrait for Ensemble {
             &mut self.z_accelerations,
             &self.masses,
             &self.ensemble_timestep_multiplier,
-            global_timestep) // TODO - the global timestep is a placeholder - each ensemble should carry around a function to calculate itself
-        
+            global_timestep); // TODO - the global timestep is a placeholder - each ensemble should carry around a function to calculate itself
     }
 
 
@@ -88,3 +87,6 @@ impl EnsembleTrait for Ensemble {
 
 // todo! - could add some of deref impl so that when you try to get an index you get something - i.e. some way to get a body back out again?
 // add 'current coords' field to body and have the deref impl update them when called?
+
+
+

@@ -42,9 +42,17 @@ impl UniverseTrait for Universe {
         while global_time < self.simulation.end_t {
             self.ensembles
                 .iter_mut()
-                .for_each(|ensemble| ensemble.step(&self.simulation.global_timestep));
+                .for_each(|ensemble| {
+                    ensemble.step(&self.simulation.global_timestep);
+                    println!("Ensemble x_coords: {:#?}", ensemble.x_coords);
+                    println!("Ensemble y_coords: {:#?}", ensemble.y_coords);
+                    println!("Ensemble z_coords: {:#?}", ensemble.z_coords);
+                    println!("")
+                });
+
             global_time += self.simulation.global_timestep;
-            println!("{:#?}", global_time)
+            //println!("{:#?}", global_time)
+            
         }
     }
 }

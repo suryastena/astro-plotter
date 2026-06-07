@@ -20,7 +20,7 @@ pub trait IntegratorTrait {
         y_accelerations: &mut Vec<Acceleration>,
         z_accelerations: &mut Vec<Acceleration>,
         masses: &Vec<Mass>,
-        ensemble_timestep_multiplier: &Time,
+        ensemble_timestep_multiplier: &f64,
         global_timestep: &Time,
     );
 }
@@ -51,7 +51,7 @@ impl IntegratorTrait for Integrator {
 
         masses: &Vec<Mass>,
 
-        ensemble_timestep_multiplier: &Time,
+        ensemble_timestep_multiplier: &f64,
         global_timestep: &Time,
     ) {
         match self {

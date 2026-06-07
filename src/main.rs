@@ -14,7 +14,7 @@ use universe::{body::Body, ensemble_builder::*, simulation::*, *};
 use uom::si::{
     f64::{Time, *},
     length,
-    time::second,
+    time::{hour, second},
     velocity,
 };
 use constants::{G, GravitationalConstant};
@@ -26,8 +26,8 @@ fn main() {
     let u1: Universe = Universe::default();
     let sim1 = Simulation::new(
         Time::new::<second>(0.0),
-        Time::new::<second>(100.0),
-        Time::new::<second>(0.01),
+        Time::new::<hour>(100000000.0),
+        Time::new::<hour>(100.0),
     );
     let u2 = Universe::new(vec![], sim1.clone());
 

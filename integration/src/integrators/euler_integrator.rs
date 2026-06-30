@@ -8,6 +8,7 @@ use uom::{ConstZero, si::f64::Force};
 pub struct EulerIntegrator{}
 
 //really terrible awful implementation this
+//todo! also by the time we're computing force for body 1, we've already moved body zero - should collect all and then push 
 impl IntegratorTrait for EulerIntegrator {
     fn step(&mut self,
         physics_config: &PhysicsConfig,
@@ -23,6 +24,7 @@ impl IntegratorTrait for EulerIntegrator {
         masses: &Vec<Mass>,
         ensemble_timestep_multiplier: &f64,
         global_timestep: &Time,
+        misc_numerical_params: &Vec<(String, f64)>,
     ) {
         
         //update idx
@@ -38,7 +40,7 @@ impl IntegratorTrait for EulerIntegrator {
                 //println!("idx: {idx}, idy: {idy}");
                 if idx != idy {             
                     let distance = distance(idx, idy, x_coords, y_coords, z_coords);
-                    println!("dist: {:#?}", distance);
+                    //println!("dist: {:#?}", distance);
                     let unit_separation = separation_unit_vector(idx, idy, x_coords, y_coords, z_coords);
                     //println!("unit sep: {:#?}", unit_separation);
                     let force_mag = physics_config.force(&masses[idx], &masses[idy], &distance);
@@ -50,11 +52,11 @@ impl IntegratorTrait for EulerIntegrator {
                 }
             } 
 
-            println!("force: {:#?}", force_on_1);
+            //println!("force: {:#?}", force_on_1);
             // I think this is the correct order for Euler, start with lowest order first
             let pos_1 = get_3_vector_mut(idx, x_coords, y_coords, z_coords);
             let vel_1 = get_3_vector_mut(idx, x_velocities, y_velocities, z_velocities);
-            let accel_1 = get_3_vector_mut(idx, x_accelerations, y_accelerations, z_accelerations);
+            //let accel_1 = get_3_vector_mut(idx, x_accelerations, y_accelerations, z_accelerations);
 
 
             //update position with previous step's velocities, then the velocities with the previous step's accelerations
@@ -63,15 +65,20 @@ impl IntegratorTrait for EulerIntegrator {
             *pos_1[2] += *vel_1[2] * timestep;
 
             // now update velocities with previous acceleration:
-            *vel_1[0] += *accel_1[0] * timestep;
-            *vel_1[1] += *accel_1[1] * timestep;
-            *vel_1[2] += *accel_1[2] * timestep;
+            *vel_1[0] += (force_on_1[0] / mass_1) * timestep;
+            *vel_1[1] += (force_on_1[1] / mass_1) * timestep;
+            *vel_1[2] += (force_on_1[2] / mass_1) * timestep;
 
             //then update the accels with those calculated from the force at the given moment in time
-            *accel_1[0] = force_on_1[0] / mass_1;
-            *accel_1[1] = force_on_1[1] / mass_1;
-            *accel_1[2] = force_on_1[2] / mass_1;
+            //turns out calculating individual accelelerations is kind of pointless here
+            //*accel_1[0] = force_on_1[0] / mass_1;
+            //*accel_1[1] = force_on_1[1] / mass_1;
+            //*accel_1[2] = force_on_1[2] / mass_1;
 
+            //println!("idx {idx}: pos={:?} vel={:?} accel={:?}", 
+                //(x_coords[idx], y_coords[idx], z_coords[idx]),
+                //(x_velocities[idx], y_velocities[idx], z_velocities[idx]),
+                //(x_accelerations[idx], y_accelerations[idx], z_accelerations[idx]),
 
         }
     }

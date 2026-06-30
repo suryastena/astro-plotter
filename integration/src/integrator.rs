@@ -22,6 +22,7 @@ pub trait IntegratorTrait {
         masses: &Vec<Mass>,
         ensemble_timestep_multiplier: &f64,
         global_timestep: &Time,
+        misc_numerical_params: &Vec<(String, f64)> // this is any misc data that needs passing in (e.g. could be a range cutoff or something (unitless)). Takes the form of &vec[("name of misc numerical parameter", valuef64)]
     );
 }
 
@@ -53,6 +54,8 @@ impl IntegratorTrait for Integrator {
 
         ensemble_timestep_multiplier: &f64,
         global_timestep: &Time,
+
+        misc_numerical_params: &Vec<(String, f64)>,
     ) {
         match self {
             Integrator::Euler(integrator) => integrator.step(
@@ -69,6 +72,7 @@ impl IntegratorTrait for Integrator {
                 masses,
                 ensemble_timestep_multiplier,
                 global_timestep,
+                misc_numerical_params,
             ),
         }
     }

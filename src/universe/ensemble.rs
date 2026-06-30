@@ -28,10 +28,14 @@ pub struct Ensemble {
 
     pub masses: Vec<Mass>,
     
-    pub ensemble_timestep_multiplier: f64, // note that this is an absolute value in time, not a multiplier - as such it must always be <= the global timestep with which the simulation is made
+    pub ensemble_timestep_multiplier: f64, // note that this is a multiplier and so should be dimensionless!! wrong -> note that this is an absolute value in time, not a multiplier - as such it must always be <= the global timestep with which the simulation is made
    // pub timestep_function: fn(&Ensemble) -> Time, //this should be a way of allowing the ensemble to set its own timestep if needed - probably will just return a constant almost all the time 
     //TODO - make it inline always in integrators!!
+
+    pub misc_numerical_params: Vec<(String, f64)>,
+
 }
+
 
 pub trait EnsembleTrait {
     fn step(&mut self, global_timestep: &Time);
@@ -52,7 +56,8 @@ impl EnsembleTrait for Ensemble {
             &mut self.z_accelerations,
             &self.masses,
             &self.ensemble_timestep_multiplier,
-            global_timestep); // TODO - the global timestep is a placeholder - each ensemble should carry around a function to calculate itself
+            global_timestep,
+            &self.misc_numerical_params); // TODO - the global timestep is a placeholder - each ensemble should carry around a function to calculate itself
     }
 
 

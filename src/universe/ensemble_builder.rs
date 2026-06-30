@@ -3,24 +3,25 @@ use uom::ConstZero;
 use super::{Ensemble, body::*, integrator::Integrator, physics_config::*, *};
 
 // each ensemble builder instance creates only 1 ensemble
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct EnsembleBuilder {
     physics_config: PhysicsConfig,
     bodies: Vec<Body>,
     integrator: Integrator,
-    ensemble_timestep_multiplier: f64
+    ensemble_timestep_multiplier: f64,
     //timestep_function: fn(&Ensemble, Time) -> Time,
+    misc_numerical_params: Vec<(String, f64)>,
 }
 
-// impl Default for EnsembleBuilder {
-//     fn default() -> Self {
-//         fn identity_timestep(ens: &Ensemble, global_timestep: Time) -> Time {
-//             global_timestep
-//         }
+impl Default for EnsembleBuilder {
+    fn default() -> Self {
+    //     fn identity_timestep(ens: &Ensemble, global_timestep: Time) -> Time {
+    //         global_timestep
+    //     }
 
-//         EnsembleBuilder { physics_config: PhysicsConfig::default(), bodies: vec![], integrator: Integrator::default(), timestep_function: identity_timestep(&self, global_timestep) }
-//     }
-// }
+        EnsembleBuilder { physics_config: PhysicsConfig::default(), bodies: vec![], integrator: Integrator::default(), ensemble_timestep_multiplier: 1.0f64, misc_numerical_params: vec![("".to_string(), 0.0f64)]}//timestep_function: identity_timestep(&self, global_timestep) }
+    }
+}
 
 
 
@@ -52,6 +53,11 @@ impl EnsembleBuilder {
 
     pub fn add_ensemble_timestep_multiplier(mut self, ensemble_timestep_multiplier: f64) -> Self {
         self.ensemble_timestep_multiplier = ensemble_timestep_multiplier;
+        self
+    }
+
+    pub fn add_misc_numerical_params(mut self, params: Vec<(String, f64)>) -> Self {
+        self.misc_numerical_params = params;
         self
     }
 
@@ -130,6 +136,7 @@ impl EnsembleBuilder {
                 z_accelerations,
                 masses,
                 ensemble_timestep_multiplier: self.ensemble_timestep_multiplier,
+                misc_numerical_params: self.misc_numerical_params,
             }),
         }
     }
@@ -185,6 +192,7 @@ mod tests {
             .add_bodies(bodies.clone())
             .add_integrator(Integrator::default()) //todo add proper tests for this
             .add_ensemble_timestep_multiplier(2.0)
+            .add_misc_numerical_params(vec![("Cutoff (km)".to_string(), 10e9f64)])
             .build()
             .unwrap();
         // intentionally not set a phyics config - should be the default one
@@ -204,7 +212,8 @@ mod tests {
             y_accelerations: accelerations!(0.0, 0.0, 0.0, 0.0),
             z_accelerations: accelerations!(0.0, 0.0, 0.0, 0.0),
             masses: masses!(1.989e30, 5.972e24, 7.342e22, 1000.0),
-            ensemble_timestep_multiplier: 2.0
+            ensemble_timestep_multiplier: 2.0,
+            misc_numerical_params: vec![("Cutoff (km)".to_string(), 10e9f64)]
         };
 
         assert_eq!(ensemble, correct_ensemble);

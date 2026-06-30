@@ -25,7 +25,8 @@ impl Default for PhysicsConfig {
 
         #[inline(always)]
         fn standard_newtonian_gravitation(config: &PhysicsConfig, m1: &Mass, m2: &Mass, r: &Length) -> Force {
-            config.gravitational_constant.clone() * *m1 * *m2 / (*r * *r)
+            //let unit = uom::si::f64::Length::new::<uom::si::length::meter>(1.0);
+            config.gravitational_constant.clone() * *m1 * *m2 / (*r * *r )
         }
 
         PhysicsConfig { gravitational_constant: G, forcelaw: standard_newtonian_gravitation}

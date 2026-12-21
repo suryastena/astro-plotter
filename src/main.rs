@@ -8,6 +8,8 @@
 // physics configuration - this should contain a method for getting the distance between objects, all needed constants, and a force law
 // integrator - this should take a timestep and &muts to all the required items and modify them all in place
 
+use std::{cell::RefCell, default};
+
 use integration::{constants, integrator::Integrator, physics_config::*, *};
 mod universe;
 use constants::{G, GravitationalConstant};
@@ -26,8 +28,8 @@ fn main() {
     let u1: Universe = Universe::default();
     let sim1 = Simulation::new(
         Time::new::<second>(0.0),
-        Time::new::<hour>(3_000_000.0),
-        Time::new::<hour>(10.0),
+        Time::new::<hour>(800.0),
+        Time::new::<hour>(0.1),
     );
     let u2 = Universe::new(vec![], sim1.clone());
 
@@ -88,21 +90,13 @@ fn main() {
         mass: mass!(FIGURE8_MASS),
     };
 
-
-
-
-
-
-
-
-
     let jupiter = Body {
-    name: String::from("Jupiter"),
-    id: 0,
-    flags: vec![0],
-    initial_position_xyz: lengths!(0.0, 0.0, 0.0).try_into().unwrap(),
-    initial_velocity_xyz: velocities!(0.0, 0.0, 0.0).try_into().unwrap(),
-    mass: mass!(1.89813e27),
+        name: String::from("Jupiter"),
+        id: 0,
+        flags: vec![0],
+        initial_position_xyz: lengths!(0.0, 0.0, 0.0).try_into().unwrap(),
+        initial_velocity_xyz: velocities!(0.0, 0.0, 0.0).try_into().unwrap(),
+        mass: mass!(1.89813e27),
     };
 
     let io = Body {
@@ -213,20 +207,17 @@ fn main() {
         mass: mass!(3.8e16),
     };
 
-
-
-
-
-
-
-
-
     let bodies_1 = vec![sun, earth, moon];
     let three_bodies = vec![figure8_a, figure8_b, figure8_c];
-    let jovian_system = vec![jupiter, io, europa, ganymede, callisto, amalthea, himalia, elara, pasiphae, sinope, lysithea, carme, ananke];
+    let jovian_system = vec![
+        jupiter, io, europa, ganymede, callisto, amalthea, himalia, elara, pasiphae, sinope,
+        lysithea, carme, ananke,
+    ];
+
+    
 
     let ensemble1 = EnsembleBuilder::new()
-        .add_bodies(three_bodies)
+        .add_bodies(jovian_system)
         .add_integrator(Integrator::default())
         .add_physics_config(PhysicsConfig::default())
         .build()

@@ -1,0 +1,1 @@
+A very basic program to simulate the movement of astronomical bodies under a parametric force law with swappable numerical integrators. Mainly using this as an opportunity to learn Rust.
